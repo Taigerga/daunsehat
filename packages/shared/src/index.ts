@@ -54,6 +54,7 @@ export type DiseaseSummary = {
   nameId: string;
   isHealthy: boolean;
   severity: Severity;
+  plant: { id: string; slug: string; nameId: string; nameEn: string };
 };
 
 export type DiseaseDetail = DiseaseSummary & {
@@ -62,7 +63,6 @@ export type DiseaseDetail = DiseaseSummary & {
   causes: string;
   prevention: string;
   treatment: string;
-  plant: { id: string; slug: string; nameId: string; nameEn: string };
 };
 
 export type PlantSummary = {
@@ -114,7 +114,7 @@ export type MessageDto = {
 };
 
 export type SseEvent =
-  | { event: "meta"; data: { analysisId?: string; model?: string } }
+  | { event: "meta"; data: { analysisId?: string; model?: string; analysis?: AnalysisDto; cached?: boolean } }
   | { event: "delta"; data: { text: string } }
   | { event: "done"; data: { text?: string; cached?: boolean } }
   | { event: "error"; data: { code: string; message: string } };

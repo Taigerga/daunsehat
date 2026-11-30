@@ -51,3 +51,10 @@ next-env.d.ts
 
 # superpowers scratch
 .superpowers/
+
+# prisma generated client
+apps/api/src/generated/
+
+# uploads
+apps/api/storage/
+

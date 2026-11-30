@@ -1,0 +1,193 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum Severity {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum Feedback {
+  CORRECT
+  WRONG
+}
+
+enum MessageRole {
+  USER
+  ASSISTANT
+  SYSTEM
+}
+
+model User {
+  id            String         @id @default(cuid())
+  name          String         @db.VarChar(80)
+  email         String         @unique @db.VarChar(191)
+  passwordHash  String
+  role          Role           @default(USER)
+  isActive      Boolean        @default(true)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  refreshTokens RefreshToken[]
+  analyses      Analysis[]
+  conversations Conversation[]
+  modelVersions ModelVersion[] @relation("UploadedModels")
+  auditLogs     AuditLog[]
+
+  @@index([createdAt])
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique @db.VarChar(64)
+  expiresAt DateTime
+  revokedAt DateTime?
+  userAgent String?   @db.VarChar(255)
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model Plant {
+  id          String    @id @default(cuid())
+  slug        String    @unique @db.VarChar(80)
+  nameEn      String    @db.VarChar(80)
+  nameId      String    @db.VarChar(80)
+  description String    @db.Text
+  createdAt   DateTime  @default(now())
+  diseases    Disease[]
+}
+
+model Disease {
+  id          String     @id @default(cuid())
+  classIndex  Int        @unique
+  className   String     @unique @db.VarChar(191)
+  plantId     String
+  plant       Plant      @relation(fields: [plantId], references: [id], onDelete: Cascade)
+  isHealthy   Boolean    @default(false)
+  nameId      String     @db.VarChar(160)
+  description String     @db.Text
+  symptoms    String     @db.Text
+  causes      String     @db.Text
+  prevention  String     @db.Text
+  treatment   String     @db.Text
+  severity    Severity   @default(LOW)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  analyses    Analysis[]
+
+  @@index([plantId])
+}
+
+model ModelVersion {
+  id              String     @id @default(cuid())
+  version         String     @unique @db.VarChar(120)
+  filePath        String     @db.VarChar(255)
+  classNamesJson  Json
+  temperature     Float
+  threshold       Float
+  numClasses      Int
+  isActive        Boolean    @default(false)
+  activatedAt     DateTime?
+  metricsJson     Json?
+  uploadedById    String?
+  uploadedBy      User?      @relation("UploadedModels", fields: [uploadedById], references: [id], onDelete: SetNull)
+  note            String?    @db.Text
+  createdAt       DateTime   @default(now())
+  analyses        Analysis[]
+
+  @@index([isActive])
+}
+
+model Analysis {
+  id                 String         @id @default(cuid())
+  userId             String
+  user               User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  imagePath          String         @db.VarChar(255)
+  modelVersionId     String
+  modelVersion       ModelVersion   @relation(fields: [modelVersionId], references: [id])
+  diseaseId          String?
+  disease            Disease?       @relation(fields: [diseaseId], references: [id], onDelete: SetNull)
+  top3Json           Json
+  predictedClassIndex Int?
+  probability        Float
+  abstained          Boolean        @default(false)
+  heatmapPath        String?        @db.VarChar(255)
+  latencyMs          Int
+  aiExplanation      String?        @db.Text
+  aiExplainedAt      DateTime?
+  feedback           Feedback?
+  feedbackClassIndex Int?
+  needsReview        Boolean        @default(false)
+  createdAt          DateTime       @default(now())
+  conversations      Conversation[] @relation("ConversationOrigin")
+  messages           Message[]      @relation("MessageAnalysis")
+
+  @@index([userId, createdAt])
+  @@index([needsReview, createdAt])
+  @@index([diseaseId])
+}
+
+model Conversation {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title      String    @db.VarChar(160)
+  analysisId String?
+  analysis   Analysis? @relation("ConversationOrigin", fields: [analysisId], references: [id], onDelete: SetNull)
+  messages   Message[]
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([userId, updatedAt])
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           MessageRole
+  content        String       @db.Text
+  analysisId     String?
+  analysis       Analysis?    @relation("MessageAnalysis", fields: [analysisId], references: [id], onDelete: SetNull)
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId, createdAt])
+}
+
+model AiSetting {
+  id                 String   @id @default(cuid())
+  key                String   @unique @default("default") @db.VarChar(40)
+  model              String   @db.VarChar(120)
+  systemPrompt       String   @db.Text
+  maxTokens          Int      @default(1200)
+  dailyQuota         Int      @default(50)
+  analysisDailyQuota Int      @default(20)
+  updatedAt          DateTime @updatedAt
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  actor     User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action    String   @db.VarChar(80)
+  entity    String   @db.VarChar(80)
+  entityId  String?  @db.VarChar(191)
+  metaJson  Json?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([actorId])
+}
