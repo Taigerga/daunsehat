@@ -56,7 +56,8 @@ next-env.d.ts
 apps/api/src/generated/
 
 # uploads
-apps/api/storage/
+apps/api/storage/*
+!apps/api/storage/*/.gitkeep
 
 
 # model weights (besar, disediakan lokal)
