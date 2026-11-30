@@ -58,3 +58,7 @@ apps/api/src/generated/
 # uploads
 apps/api/storage/
 
+
+# model weights (besar, disediakan lokal)
+ml-service/model/**/*.pt
+
