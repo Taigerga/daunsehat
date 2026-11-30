@@ -1,0 +1,9 @@
+# CUDA 13.4 wheels (cp315). CPU-only: drop --extra-index-url and the +cu134 suffixes.
+--extra-index-url https://download.pytorch.org/whl/cu134
+torch==2.15.0+cu134
+torchvision==0.29.2+cu134
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+python-multipart==0.0.34
+pillow==13.0.0
+numpy==2.5.4
