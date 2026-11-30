@@ -7,5 +7,10 @@ export default defineConfig({
     globals: true,
     root: './',
     include: ['**/*.e2e-spec.ts'],
+    // Test e2e banyak membuat akun; batas throttle auth dilonggarkan di test.
+    env: {
+      AUTH_REGISTER_LIMIT: '200',
+      AUTH_LOGIN_LIMIT: '200',
+    },
   },
 });
