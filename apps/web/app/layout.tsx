@@ -41,6 +41,7 @@ export default function RootLayout({
     <html
       lang="id"
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
       className={cn(
         "antialiased font-sans",
         fontHeading.variable,
