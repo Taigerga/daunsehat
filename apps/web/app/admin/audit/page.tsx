@@ -26,6 +26,7 @@ export default function AdminAuditPage() {
       <Card>
         <CardHeader><CardTitle>Log terbaru</CardTitle></CardHeader>
         <CardContent>
+          <div className="overflow-x-auto">
           <Table>
             <TableHeader><TableRow><TableHead>Waktu</TableHead><TableHead>Aktor</TableHead><TableHead>Aksi</TableHead><TableHead>Entitas</TableHead></TableRow></TableHeader>
             <TableBody>
@@ -39,6 +40,7 @@ export default function AdminAuditPage() {
               ))}
             </TableBody>
           </Table>
+          </div>
         </CardContent>
       </Card>
     </div>

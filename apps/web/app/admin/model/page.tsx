@@ -77,6 +77,7 @@ export default function AdminModelPage() {
       <Card>
         <CardHeader><CardTitle>Versi model</CardTitle></CardHeader>
         <CardContent>
+          <div className="overflow-x-auto">
           <Table>
             <TableHeader><TableRow><TableHead>Versi</TableHead><TableHead>Kelas</TableHead><TableHead>Status</TableHead><TableHead>Dibuat</TableHead><TableHead className="text-right">Aksi</TableHead></TableRow></TableHeader>
             <TableBody>
@@ -91,6 +92,7 @@ export default function AdminModelPage() {
               ))}
             </TableBody>
           </Table>
+          </div>
         </CardContent>
       </Card>
     </div>

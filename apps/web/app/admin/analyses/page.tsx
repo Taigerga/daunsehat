@@ -59,6 +59,7 @@ export default function AdminAnalysesPage() {
       <Card>
         <CardHeader><CardTitle>Daftar analisis</CardTitle></CardHeader>
         <CardContent>
+          <div className="overflow-x-auto">
           <Table>
             <TableHeader><TableRow><TableHead>Waktu</TableHead><TableHead>Pengguna</TableHead><TableHead>Hasil</TableHead><TableHead>Keyakinan</TableHead><TableHead>Review</TableHead><TableHead className="text-right">Aksi</TableHead></TableRow></TableHeader>
             <TableBody>
@@ -74,6 +75,7 @@ export default function AdminAnalysesPage() {
               ))}
             </TableBody>
           </Table>
+          </div>
         </CardContent>
       </Card>
     </div>

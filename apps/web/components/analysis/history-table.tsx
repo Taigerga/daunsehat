@@ -22,7 +22,7 @@ export function HistoryTable({
   onDelete: (id: string) => void
 }) {
   return (
-    <div className="rounded-2xl border border-border">
+    <div className="overflow-x-auto rounded-2xl border border-border">
       <Table>
         <TableHeader>
           <TableRow>
