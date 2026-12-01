@@ -4,6 +4,7 @@ import OpenAI from "openai";
 import { AppException } from "../../common/exceptions/app.exception.js";
 import type { AuthUser } from "../../common/types.js";
 import { PrismaService } from "../../prisma/prisma.service.js";
+import { formatAnalysisContext, type AnalysisForContext } from "./analysis-context.js";
 import { buildSystemPrompt } from "./prompt.builder.js";
 import type { SseEvent } from "./sse.util.js";
 
@@ -17,6 +18,8 @@ export type StreamChatOptions = {
   model?: string;
   maxTokens?: number;
   signal?: AbortSignal;
+  /** Konteks faktual analisis yang selalu disertakan, tidak ikut terpotong. */
+  context?: string;
 };
 
 const AI_UNAVAILABLE = {
@@ -45,6 +48,10 @@ export class AiService {
 
     const trimmed = messages.slice(-20);
     const systemPrompt = buildSystemPrompt(setting);
+    const systemMessages = [{ role: "system" as const, content: systemPrompt }];
+    if (options.context) {
+      systemMessages.push({ role: "system" as const, content: options.context });
+    }
 
     let stream: AsyncIterable<{ choices?: Array<{ delta?: { content?: string | null } }> }>;
     try {
@@ -54,7 +61,7 @@ export class AiService {
           max_tokens: maxTokens,
           stream: true,
           messages: [
-            { role: "system", content: systemPrompt },
+            ...systemMessages,
             ...trimmed.map((message) => ({ role: message.role, content: message.content })),
           ],
         },
@@ -113,30 +120,12 @@ export class AiService {
 
     onEvent({ event: "meta", data: { analysisId, model, cached: false } });
 
-    const disease = analysis.disease;
-    const top3 = analysis.top3Json as Array<{
-      classIndex: number;
-      className: string;
-      probability: number;
-    }>;
-
+    const context = formatAnalysisContext(analysis as AnalysisForContext);
     const userPrompt = [
       "Jelaskan hasil analisis daun berikut dalam bahasa Indonesia yang sederhana.",
-      `Tanaman: ${disease?.plant.nameId ?? "-"}`,
-      `Kondisi: ${disease?.nameId ?? "Tidak yakin (abstain)"}`,
-      `Top-3 prediksi: ${top3
-        .map((item) => `${item.className} (${Math.round(item.probability * 100)}%)`)
-        .join(", ")}`,
-      `Status abstain: ${analysis.abstained ? "YA" : "TIDAK"}`,
-      `Versi model: ${analysis.modelVersion.version}`,
-      "Pengetahuan penyakit dari katalog:",
-      `Deskripsi: ${disease?.description ?? "-"}`,
-      `Gejala: ${disease?.symptoms ?? "-"}`,
-      `Penyebab: ${disease?.causes ?? "-"}`,
-      `Pencegahan: ${disease?.prevention ?? "-"}`,
-      `Penanganan: ${disease?.treatment ?? "-"}`,
+      context,
       "Berikan: ringkasan hasil, arti tingkat keyakinan, apa yang bisa dilakukan petani sekarang, kapan harus konsultasi ahli, dan disclaimer singkat.",
-    ].join("\n");
+    ].join("\n\n");
 
     let fullText = "";
     try {

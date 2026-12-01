@@ -1,4 +1,6 @@
 import type { Response } from "express";
+import type { AnalysisDto } from "../analyses/analyses.service.js";
+import type { MessageDto } from "../conversations/conversations.service.js";
 
 export type SseEvent =
   | {
@@ -6,12 +8,18 @@ export type SseEvent =
       data: {
         analysisId?: string;
         model?: string;
-        analysis?: unknown;
+        analysis?: AnalysisDto;
         cached?: boolean;
+        conversationId?: string;
+        userMessage?: MessageDto;
+        assistantMessageId?: string;
       };
     }
   | { event: "delta"; data: { text: string } }
-  | { event: "done"; data: { text?: string; cached?: boolean } }
+  | {
+      event: "done";
+      data: { text?: string; cached?: boolean; message?: MessageDto };
+    }
   | { event: "error"; data: { code: string; message: string } };
 
 export type SseWriter = {

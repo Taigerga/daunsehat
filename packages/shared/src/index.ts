@@ -114,9 +114,20 @@ export type MessageDto = {
 };
 
 export type SseEvent =
-  | { event: "meta"; data: { analysisId?: string; model?: string; analysis?: AnalysisDto; cached?: boolean } }
+  | {
+      event: "meta";
+      data: {
+        analysisId?: string;
+        model?: string;
+        analysis?: AnalysisDto;
+        cached?: boolean;
+        conversationId?: string;
+        userMessage?: MessageDto;
+        assistantMessageId?: string;
+      };
+    }
   | { event: "delta"; data: { text: string } }
-  | { event: "done"; data: { text?: string; cached?: boolean } }
+  | { event: "done"; data: { text?: string; cached?: boolean; message?: MessageDto } }
   | { event: "error"; data: { code: string; message: string } };
 
 export type ModelInfo = {

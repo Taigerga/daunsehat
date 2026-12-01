@@ -61,12 +61,12 @@ const DISEASE_SELECT = {
   plant: { select: { id: true, slug: true, nameId: true, nameEn: true } },
 } as const;
 
-const ANALYSIS_INCLUDE = {
+export const ANALYSIS_INCLUDE = {
   disease: { select: DISEASE_SELECT },
   modelVersion: { select: { version: true } },
 } as const;
 
-type StoredAnalysis = Prisma.AnalysisGetPayload<{ include: typeof ANALYSIS_INCLUDE }>;
+export type StoredAnalysis = Prisma.AnalysisGetPayload<{ include: typeof ANALYSIS_INCLUDE }>;
 
 @Injectable()
 export class AnalysesService {
@@ -285,7 +285,7 @@ export class AnalysesService {
     }
   }
 
-  private toDto(analysis: StoredAnalysis): AnalysisDto {
+  toDto(analysis: StoredAnalysis): AnalysisDto {
     const disease = analysis.disease;
     const top3 = analysis.top3Json as unknown as MlPredictResponse["top3"];
 

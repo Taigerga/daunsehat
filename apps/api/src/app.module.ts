@@ -7,6 +7,7 @@ import { AuthModule } from "./modules/auth/auth.module.js";
 import { AiModule } from "./modules/ai/ai.module.js";
 import { AnalysesModule } from "./modules/analyses/analyses.module.js";
 import { CatalogModule } from "./modules/catalog/catalog.module.js";
+import { ConversationsModule } from "./modules/conversations/conversations.module.js";
 import { HealthModule } from "./modules/health/health.module.js";
 import { UsersModule } from "./modules/users/users.module.js";
 import { PrismaModule } from "./prisma/prisma.module.js";
@@ -33,6 +34,7 @@ import { PrismaModule } from "./prisma/prisma.module.js";
     AiModule,
     AnalysesModule,
     CatalogModule,
+    ConversationsModule,
     UsersModule,
     HealthModule,
   ],
