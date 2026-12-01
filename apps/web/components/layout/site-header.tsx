@@ -25,7 +25,7 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-4 z-40 flex justify-center px-6 sm:px-8">
+    <header className="fixed inset-x-0 top-4 z-40 flex justify-center px-8 sm:px-10">
       <div className="flex w-full max-w-5xl items-center gap-2 rounded-full border border-border bg-card/90 px-3 py-2 shadow-sm backdrop-blur-sm">
         <Link
           href="/"

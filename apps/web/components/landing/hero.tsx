@@ -29,7 +29,7 @@ export function Hero() {
             ResNet50 · PlantVillage · 38 kelas
           </p>
 
-          <h1 className="mt-5 font-heading text-[2.9rem] leading-[1.03] font-semibold tracking-[-0.03em] text-balance sm:text-6xl">
+          <h1 className="mt-5 font-heading text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.03em] text-balance sm:text-5xl lg:text-6xl">
             Deteksi penyakit daun dari foto, dengan keyakinan yang{" "}
             <span className="relative inline-block whitespace-nowrap">
               jujur
