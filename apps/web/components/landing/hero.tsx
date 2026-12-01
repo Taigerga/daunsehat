@@ -73,7 +73,7 @@ export function Hero() {
             </Link>
           </div>
 
-          <div data-accuracy-stats className="mt-10 border-y border-border/80 py-5">
+          <div data-accuracy-stats className="mt-10 py-5">
             <dl className="grid grid-cols-3 gap-4">
               {stats.map((stat) => (
                 <div key={stat.value}>
