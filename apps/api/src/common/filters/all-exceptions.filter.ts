@@ -7,7 +7,9 @@ import {
   Logger,
 } from "@nestjs/common";
 import type { Response } from "express";
+import { MulterError } from "multer";
 import { Prisma } from "../../generated/prisma/client.js";
+import { ImageValidationError } from "../../storage/image.util.js";
 
 type ErrorBody = {
   code?: string;
@@ -22,6 +24,7 @@ const STATUS_CODES: Record<number, string> = {
   [HttpStatus.NOT_FOUND]: "NOT_FOUND",
   [HttpStatus.CONFLICT]: "CONFLICT",
   [HttpStatus.PAYLOAD_TOO_LARGE]: "FILE_TOO_LARGE",
+  [HttpStatus.UNSUPPORTED_MEDIA_TYPE]: "UNSUPPORTED_IMAGE",
   [HttpStatus.TOO_MANY_REQUESTS]: "RATE_LIMITED",
   [HttpStatus.INTERNAL_SERVER_ERROR]: "INTERNAL_ERROR",
 };
@@ -33,6 +36,7 @@ const STATUS_MESSAGES: Record<number, string> = {
   [HttpStatus.NOT_FOUND]: "Data yang diminta tidak ditemukan.",
   [HttpStatus.CONFLICT]: "Terjadi konflik data. Coba muat ulang lalu ulangi.",
   [HttpStatus.PAYLOAD_TOO_LARGE]: "Berkas yang diunggah terlalu besar.",
+  [HttpStatus.UNSUPPORTED_MEDIA_TYPE]: "Format gambar tidak didukung. Gunakan JPG, PNG, atau WEBP.",
   [HttpStatus.TOO_MANY_REQUESTS]: "Terlalu banyak permintaan. Coba lagi sebentar lagi.",
   [HttpStatus.INTERNAL_SERVER_ERROR]: "Terjadi kesalahan pada server.",
 };
@@ -75,6 +79,25 @@ export class AllExceptionsFilter implements ExceptionFilter {
     message: string;
     details?: unknown;
   } {
+    if (exception instanceof MulterError && exception.code === "LIMIT_FILE_SIZE") {
+      return {
+        status: HttpStatus.PAYLOAD_TOO_LARGE,
+        code: "FILE_TOO_LARGE",
+        message: "Ukuran gambar melebihi 8 MB.",
+      };
+    }
+
+    if (exception instanceof ImageValidationError) {
+      return {
+        status:
+          exception.code === "IMAGE_TOO_LARGE"
+            ? HttpStatus.PAYLOAD_TOO_LARGE
+            : HttpStatus.UNSUPPORTED_MEDIA_TYPE,
+        code: exception.code,
+        message: exception.message,
+      };
+    }
+
     if (exception instanceof Prisma.PrismaClientKnownRequestError) {
       if (exception.code === "P2002") {
         return {

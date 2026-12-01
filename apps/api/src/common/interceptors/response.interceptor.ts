@@ -1,4 +1,4 @@
-import { CallHandler, ExecutionContext, Injectable, NestInterceptor } from "@nestjs/common";
+import { CallHandler, ExecutionContext, Injectable, NestInterceptor, StreamableFile } from "@nestjs/common";
 import type { Response } from "express";
 import { map, Observable } from "rxjs";
 import type { Paginated } from "../types.js";
@@ -30,7 +30,7 @@ export class ResponseInterceptor<T>
 
     return next.handle().pipe(
       map((data) => {
-        if (response.headersSent || data === undefined) {
+        if (response.headersSent || data === undefined || data instanceof StreamableFile) {
           return data;
         }
         if (isPaginated<T>(data)) {
