@@ -163,8 +163,39 @@
   }
 }
 
+.leaf-scan-line {
+  top: 12%;
+  animation: leaf-scan 4.8s ease-in-out infinite;
+}
+
+@keyframes leaf-scan {
+  0% {
+    top: 12%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  50% {
+    top: 86%;
+    opacity: 1;
+  }
+  88% {
+    opacity: 0;
+  }
+  100% {
+    top: 12%;
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .leaf-scan-line {
+    animation: none;
+    top: 50%;
+    opacity: 0.7;
   }
 }
