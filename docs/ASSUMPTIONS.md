@@ -31,3 +31,10 @@ Catatan keputusan saat implementasi. Ditinjau pemilik proyek/pakar bila perlu.
 16. **Riwayat otomatis**: setiap `POST /analyses` langsung tersimpan dan tampil di riwayat; tombol "Simpan ke riwayat" pada spec diganti tautan "Lihat di riwayat".
 17. **Tambahan field untuk kebutuhan admin**: `Analysis.needsReview` (tandai review), `ModelVersion.activatedAt` dan `metricsJson` (metrik model). Tidak mengubah alur inti.
 18. **Notifikasi in-app tidak dibuat** karena spec menyebutnya opsional; toast (sonner) dipakai untuk umpan balik aksi.
+
+## Update implementasi (2026-12-01)
+
+- Task 1-25 selesai bertahap dengan commit per task. Task 26 (polish/e2e penuh) dikerjakan parsial: halaman 404/error/global-error ditambahkan, README diperbarui, checks utama dijalankan.
+- Admin API/web ditambahkan secara pragmatis; beberapa pengujian e2e admin detail dari plan belum ditulis.
+- Verifikasi yang dijalankan saat ini: `npm run typecheck --workspace=api` PASS, `npm run test --workspace=api` 64/64 PASS, `npm run typecheck -w web` PASS, `npm run lint -w web` PASS, `npm run build -w web` PASS.
+- Belum dijalankan penuh di sesi ini: `npm run test:e2e -w web` penuh, `npm run test:e2e --workspace=api` (e2e), `pytest` ml-service, golden path Playwright sesuai Task 26.
