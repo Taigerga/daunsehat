@@ -1,15 +1,36 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import type { Metadata } from "next"
+import { Fraunces, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google"
 
 import "@workspace/ui/globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@workspace/ui/lib/utils";
+import { Providers } from "@/components/providers"
+import { cn } from "@workspace/ui/lib/utils"
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
+const fontHeading = Fraunces({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-fraunces",
+  display: "swap",
 })
+
+const fontSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: "swap",
+})
+
+const fontMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
+  display: "swap",
+})
+
+export const metadata: Metadata = {
+  title: {
+    default: "DaunSehat — Deteksi penyakit daun dari foto",
+    template: "%s | DaunSehat",
+  },
+  description:
+    "Unggah foto daun, lihat keyakinan prediksi model, lalu minta penjelasan. Hasil bukan diagnosis final.",
+}
 
 export default function RootLayout({
   children,
@@ -18,12 +39,17 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="id"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
+      className={cn(
+        "antialiased font-sans",
+        fontHeading.variable,
+        fontSans.variable,
+        fontMono.variable,
+      )}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <Providers>{children}</Providers>
       </body>
     </html>
   )

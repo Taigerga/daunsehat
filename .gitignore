@@ -55,6 +55,10 @@ next-env.d.ts
 # prisma generated client
 apps/api/src/generated/
 
+# playwright artifacts
+apps/web/test-results/
+apps/web/playwright-report/
+
 # uploads
 apps/api/storage/*
 !apps/api/storage/*/.gitkeep
