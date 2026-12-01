@@ -65,5 +65,5 @@ apps/api/storage/*
 
 
 # model weights (besar, disediakan lokal)
-ml-service/model/**/*.pt
+#ml-service/model/**/*.pt
 
