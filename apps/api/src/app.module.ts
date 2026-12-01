@@ -5,6 +5,7 @@ import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
 import { validateEnv } from "./config/env.validation.js";
 import { AuthModule } from "./modules/auth/auth.module.js";
 import { AiModule } from "./modules/ai/ai.module.js";
+import { AdminModule } from "./modules/admin/admin.module.js";
 import { AnalysesModule } from "./modules/analyses/analyses.module.js";
 import { CatalogModule } from "./modules/catalog/catalog.module.js";
 import { ConversationsModule } from "./modules/conversations/conversations.module.js";
@@ -36,6 +37,7 @@ import { PrismaModule } from "./prisma/prisma.module.js";
     CatalogModule,
     ConversationsModule,
     UsersModule,
+    AdminModule,
     HealthModule,
   ],
   providers: [

@@ -3,12 +3,17 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
+  ActivityIcon,
+  BotIcon,
+  BookOpenIcon,
   ChevronLeftIcon,
+  DatabaseIcon,
   FolderClockIcon,
   LayoutDashboardIcon,
   LeafIcon,
   MessageSquareTextIcon,
   ScanSearchIcon,
+  ScrollTextIcon,
   ShieldIcon,
   UserIcon,
 } from "lucide-react"
@@ -35,8 +40,11 @@ const adminItems: DashboardNavItem[] = [
   { href: "/admin", label: "Ringkasan admin", icon: ShieldIcon },
   { href: "/admin/users", label: "Pengguna", icon: UserIcon },
   { href: "/admin/analyses", label: "Analisis", icon: FolderClockIcon },
-  { href: "/admin/catalog", label: "Katalog", icon: LeafIcon },
-  { href: "/admin/models", label: "Model", icon: ScanSearchIcon },
+  { href: "/admin/model", label: "Model", icon: DatabaseIcon },
+  { href: "/admin/knowledge", label: "Knowledge", icon: BookOpenIcon },
+  { href: "/admin/ai", label: "AI", icon: BotIcon },
+  { href: "/admin/audit", label: "Audit log", icon: ScrollTextIcon },
+  { href: "/admin/health", label: "Kesehatan", icon: ActivityIcon },
 ]
 
 export function getDashboardNavItems(variant: "user" | "admin") {
