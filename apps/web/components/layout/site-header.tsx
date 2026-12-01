@@ -67,7 +67,25 @@ export function SiteHeader() {
         <div className="ml-auto flex items-center gap-1 md:ml-0">
           <ThemeToggle />
           <Button
-            render={<Link href="/analisis" />}
+            render={<Link href="/masuk" />}
+            nativeButton={false}
+            variant="ghost"
+            size="sm"
+            className="hidden rounded-full sm:inline-flex"
+          >
+            Masuk
+          </Button>
+          <Button
+            render={<Link href="/daftar" />}
+            nativeButton={false}
+            variant="outline"
+            size="sm"
+            className="hidden rounded-full sm:inline-flex"
+          >
+            Daftar
+          </Button>
+          <Button
+            render={<Link href="/dashboard/analisis" />}
             nativeButton={false}
             size="sm"
             className="hidden rounded-full sm:inline-flex"

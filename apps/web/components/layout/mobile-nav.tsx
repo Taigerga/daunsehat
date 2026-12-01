@@ -64,12 +64,38 @@ export function MobileNav() {
           })}
         </nav>
 
-        <SheetFooter>
+        <SheetFooter className="gap-2">
           <SheetClose
             nativeButton={false}
             render={
               <Button
-                render={<Link href="/analisis" />}
+                render={<Link href="/masuk" />}
+                nativeButton={false}
+                variant="outline"
+                className="w-full rounded-full"
+              />
+            }
+          >
+            Masuk
+          </SheetClose>
+          <SheetClose
+            nativeButton={false}
+            render={
+              <Button
+                render={<Link href="/daftar" />}
+                nativeButton={false}
+                variant="outline"
+                className="w-full rounded-full"
+              />
+            }
+          >
+            Daftar
+          </SheetClose>
+          <SheetClose
+            nativeButton={false}
+            render={
+              <Button
+                render={<Link href="/dashboard/analisis" />}
                 nativeButton={false}
                 className="w-full rounded-full"
               />
