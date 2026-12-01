@@ -23,7 +23,7 @@ export function Hero() {
         }}
       />
 
-      <div className="grid items-center gap-14 lg:grid-cols-[1.04fr_0.96fr] lg:gap-12">
+      <div className="grid items-center gap-14 lg:grid-cols-[1.04fr_0.96fr] lg:gap-16 xl:gap-20">
         <div className="max-w-xl">
           <p className="font-mono text-[0.68rem] tracking-[0.24em] text-primary uppercase">
             ResNet50 · PlantVillage · 38 kelas
