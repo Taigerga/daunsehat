@@ -37,7 +37,9 @@ export async function getPlantBySlug(slug: string): Promise<PlantDetail | null> 
       signal: AbortSignal.timeout(1_500),
       next: { revalidate: 300 },
     })
-    if (response.status === 404) return null
+    if (response.status === 404) {
+      return CATALOG_FALLBACK.find((plant) => plant.slug === slug) ?? null
+    }
     if (!response.ok) throw new Error(`Plant responded ${response.status}`)
 
     const body = (await response.json()) as ApiSuccess<PlantDetail>
