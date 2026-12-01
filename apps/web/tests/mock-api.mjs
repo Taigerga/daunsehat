@@ -1,6 +1,7 @@
+/* global process */
 import http from "node:http"
 
-const port = Number(process.env.MOCK_API_PORT ?? 4001)
+const port = Number(process.env.MOCK_API_PORT ?? 4001) // eslint-disable-line turbo/no-undeclared-env-vars
 
 function json(res, status, body, extraHeaders = {}) {
   const payload = JSON.stringify(body)

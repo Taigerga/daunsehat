@@ -199,3 +199,16 @@
     opacity: 0.7;
   }
 }
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  nav, aside, header, footer, [data-print-hide="true"] {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+}
